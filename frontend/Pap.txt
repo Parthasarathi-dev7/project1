@@ -1,0 +1,26 @@
+AIM: 
+To push files from a local Git repository to GitHub and pull changes from GitHub to the local 
+system. 
+Procedure: 
+Step 1: Create a new repository in GitHub and copy the repository URL. 
+Step 2: Open Git Bash or Terminal and navigate to the local project directory. 
+Step 3: Initialize the local repository using the command git init. 
+Step 4: Add the GitHub repository as a remote repository using the command 
+git remote add origin <repository_url>. 
+7: 
+Step 5: Add files to the staging area using the command git add <file name>. 
+Step 6: Commit the changes using the command git commit -m "Initial commit". 
+Step 
+Push 
+the 
+committed 
+git push -u origin main. 
+files 
+to 
+GitHub 
+Step 8: Make a change to the repository on GitHub and save it. 
+using 
+the 
+command 
+Step 9: Pull the updated changes from GitHub to the local system using the command 
+git pull origin main.

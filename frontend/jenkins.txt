@@ -1,0 +1,39 @@
+AIM: 
+To install, configure, and set up a Jenkins server in a Virtual Machine environment in order to 
+enable continuous integration and continuous deployment (CI/CD) for automated build, testing, and 
+deployment processes. 
+PROCEDURE: 
+Step 1: Create and start a Virtual Machine with a Linux operating system such as Ubuntu. 
+Step 2: Update the system packages using the appropriate package manager command. 
+Step 3: Install Java (OpenJDK), as Jenkins requires Java to run. 
+Step 4: Add the Jenkins repository key and repository to the system. 
+Step 5: Install Jenkins using the package manager. 
+Step 6: Start the Jenkins service and enable it to run automatically at system startup. 
+Step 7: Verify the Jenkins service status to ensure it is running properly. 
+Step 8: Open a web browser and access Jenkins using http://<VM-IP-Address>:8080. 
+Step 9: Unlock Jenkins using the initial administrator password found in the specified  
+directory. 
+Step 10: Complete the Jenkins setup wizard by installing the suggested plugins and creating 
+an admin user account. 
+
+PROGRAM: 
+
+sudo apt update 
+sudo apt install openjdk-11-jdk -y 
+java -version 
+curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io.key | sudo tee \ 
+/usr/share/keyrings/jenkins-keyring.asc > /dev/null 
+
+echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \ 
+https://pkg.jenkins.io/debian-stable binary/ | sudo tee \ 
+/etc/apt/sources.list.d/jenkins.list > /dev/null 
+
+sudo apt update 
+sudo apt install jenkins -y 
+sudo systemctl start jenkins 
+sudo systemctl enable jenkins 
+sudo systemctl status Jenkins 
+
+Open browser inside VM: 
+
+http://localhost:8080  

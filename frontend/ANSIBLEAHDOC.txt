@@ -1,0 +1,48 @@
+AIM: 
+To execute Ansible Adhoc commands for performing quick automation tasks and to create and 
+run an Ansible playbook for structured configuration management and automated task execution on 
+managed nodes. 
+PROCEDURE: 
+Step 1: Ensure that Ansible is installed and properly configured on the control node. 
+Step 2: Verify that the inventory file contains the required managed node IP addresses or  
+hostnames. 
+Step 3: Test connectivity between the control node and managed nodes using the Ansible 
+ping module. 
+Step 4: Execute an Ansible Adhoc command to perform a simple task such as checking  
+system uptime or installing a package. 
+Step 5: Create a new YAML file for the playbook using a text editor. 
+Step 6: Define the hosts, tasks, and modules inside the playbook file. 
+Step 7: Save the playbook file with a .yml extension. 
+Step 8: Execute the playbook using the ansible-playbook command. 
+Step 9: Verify that the tasks defined in the playbook are successfully executed on the  
+managed nodes. 
+PROGRAM: 
+
+sudo apt update 
+
+PART 1: Ad-hoc Commands 
+
+ansible all -m ping 
+ansible all -m command -a "uptime" 
+ansible all -m command -a "df -h" 
+ansible all -m dnf -a "name=git state=present use_backend=dnf5" --become --ask-become-pass 
+ansible all -m dnf -a "name=httpd state=present use_backend=dnf5" --become --ask-become-pass 
+ansible all -m service -a "name=httpd state=started" --become --ask-become-pass 
+
+PART 2: Playbook 
+
+Create Playbook File 
+nano start_httpd.yml 
+Playbook Code --- - name: Start Apache Service 
+hosts: local 
+become: yes 
+tasks: - name: Start Apache 
+service: 
+name: httpd 
+state: started 
+Run Playbook 
+ansible-playbook start_httpd.yml --ask-become-pass 
+Verify Apache 
+systemctl status httpd 
+Optional – Stop Apache 
+ansible all -m service -a "name=httpd state=stopped" --become --ask-become-pass

@@ -1,0 +1,15 @@
+Aim: 
+To create a GitHub account and install, configure, and use Git on a local system for version 
+control and remote repository management. 
+PROCEDURE:  
+Step 1: Open a web browser and access the GitHub website to create a new GitHub account. 
+Step 2: Complete the sign-up process and confirm the email address to activate the GitHub 
+account. 
+Step 3: Download the Git installer suitable for the operating system and install Git on the local  
+system. 
+Step 4: Open Git Bash or Terminal and run the command git --version to verify that Git is 
+installed successfully. 
+Step 5: Configure Git by setting the global username and email address using the commands 
+git config –global user.name "Your Name"& 
+git config --global user.email "your_email@example.com". 
+Step 6: Run the command git config --list to verify the Git configuration details.

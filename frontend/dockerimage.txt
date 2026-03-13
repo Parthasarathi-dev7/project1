@@ -1,0 +1,65 @@
+AIM: 
+To understand and perform Docker image management operations and execute commands 
+inside containers using Docker CLI. 
+PROCEDURE: 
+Step 1: Install and configure Docker on the system. 
+Step 2: Pull Docker images from Docker Hub using: 
+docker pull ubuntu 
+docker pull nginx 
+Step 3: List downloaded images: 
+docker images 
+Step 4: Inspect an image: 
+docker inspect ubuntu 
+Step 5: Remove an image: 
+docker rmi ubuntu 
+Step 6: Create a Dockerfile (without extension) and build a custom image: 
+docker build -t my-image . 
+Step 7: Run the custom image: 
+docker run my-image 
+Step 8: Run nginx container interactively: 
+docker run -it nginx bash 
+Step 9: Execute the following commands inside the container: 
+pwd 
+whoami 
+cat /etc/os-release 
+cat /usr/share/nginx/html/index.html 
+exit 
+Step 10: Run nginx container in detached mode and map port: 
+docker run -d -p 8085:80 nginx 
+Open browser: http://localhost:8085 
+Step 11: List running containers: 
+docker ps 
+Step 12: Execute commands in running container: 
+docker exec -it <container_id> bash 
+Step 13: Stop running container: 
+docker stop <container_id> 
+Step 14: Remove container: 
+docker rm <container_id> 
+
+PROGRAM: 
+
+Dockerfile (no extension) 
+FROM ubuntu:22.04 
+CMD ["echo", "Custom Docker Image Created Successfully"] 
+
+Commands Used: 
+
+docker pull ubuntu 
+docker pull nginx 
+docker images 
+docker inspect ubuntu 
+docker rmi ubuntu 
+docker build -t my-image . 
+docker run my-image 
+docker run -it nginx bash 
+ls 
+pwd 
+whoami 
+cat /etc/os-release 
+cat /usr/share/nginx/html/index.html 
+exit 
+docker run -d -p 8085:80 nginx 
+docker ps 
+docker exec -it 39226f48a85c bash 
+docker stop 39226f48a85c 
+docker rm 39226f48a85c

@@ -1,0 +1,148 @@
+AIM: 
+To design, configure, and automate the provisioning of AWS cloud infrastructure components 
+such as a Virtual Private Cloud (VPC), Subnet, and Application Load Balancer using Terraform, 
+thereby implementing Infrastructure as Code (IaC) principles for efficient, consistent, and scalable 
+cloud resource management. 
+PROCEDURE: 
+Step 1: Create an AWS account and log in to the AWS Management Console. 
+Step 2: Install Terraform on the local system and verify the installation using the command  
+terraform --version. 
+Step 3: Install and configure AWS CLI using the command aws configure and provide the 
+required AWS credentials. 
+Step 4: Create a new project folder and create a configuration file named main.tf. 
+Step 5: Define the AWS provider in the configuration file by specifying the required region. 
+Step 6: Write the Terraform code to create a Virtual Private Cloud (VPC) with a valid CIDR  
+block. 
+Step 7: Define a subnet within the created VPC. 
+Step 8: Configure and create an Application Load Balancer associated with the subnet. 
+Step 9: Initialize Terraform using terraform init to download required provider plugins. 
+Step 10: Execute terraform plan to review the infrastructure changes. 
+Step 11: Apply the configuration using terraform apply and confirm the execution to provision 
+the AWS resources. 
+PROGRAM: 
+AWS CLI Installation & Configuration 
+
+sudo dnf update -y 
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip" 
+sudo dnf install unzip -y 
+unzip awscliv2.zip 
+sudo ./aws/install 
+aws --version 
+aws configure 
+aws s3 ls 
+
+Terraform Installation 
+
+unzip terraform_1.6.0_linux_amd64.zip 
+sudo mv terraform /usr/local/bin/ 
+terraform version 
+
+Create Terraform Project 
+
+cd ~ 
+mkdir terraform-project 
+cd terraform-project 
+nano main.tf 
+
+Terraform Configuration Code (main.tf) 
+
+provider "aws" { 
+region = "ap-south-1" 
+} 
+resource "aws_vpc" "demo_vpc" { 
+cidr_block = "10.0.0.0/16" 
+tags = { Name = "demo-vpc" } 
+} 
+resource "aws_subnet" "demo_subnet" { 
+vpc_id            = aws_vpc.demo_vpc.id 
+cidr_block 
+       =
+ "10.0.1.0/24" 
+availability_zone = "ap-south-1a" 
+tags = { Name = "demo-subnet" } 
+} 
+resource "aws_internet_gateway" "demo_igw" { 
+vpc_id = aws_vpc.demo_vpc.id 
+tags = { Name = "demo-igw" } 
+} 
+resource "aws_route_table" "demo_route" { 
+vpc_id = aws_vpc.demo_vpc.id 
+route { 
+cidr_block = "0.0.0.0/0" 
+gateway_id = aws_internet_gateway.demo_igw.id 
+} 
+tags = { Name = "demo-route-table" } 
+} 
+resource "aws_route_table_association" "demo_assoc" { 
+subnet_id      = aws_subnet.demo_subnet.id 
+route_table_id = aws_route_table.demo_route.id 
+} 
+resource "aws_security_group" "demo_sg" { 
+name        = "demo-sg" 
+description = "Allow SSH & HTTP" 
+vpc_id      = aws_vpc.demo_vpc.id 
+ingress { 
+from_port   = 22 
+to_port     = 22 
+protocol    = "tcp" 
+cidr_blocks = ["0.0.0.0/0"] 
+} 
+ingress { 
+from_port   = 80 
+to_port     = 80 
+protocol    = "tcp" 
+cidr_blocks = ["0.0.0.0/0"] 
+} 
+egress { 
+from_port   = 0 
+to_port     = 0 
+protocol    = "-1" 
+cidr_blocks = ["0.0.0.0/0"] 
+} 
+} 
+resource "aws_instance" "demo_ec2" { 
+ami
+               =
+ "ami-0c02fb55956c7d316" 
+instance_type     = "t2.micro" 
+subnet_id         = aws_subnet.demo_subnet.id 
+security_groups   = [aws_security_group.demo_sg.name] 
+tags = { Name = "demo-ec2" } 
+} 
+resource "aws_lb" "demo_lb" { 
+name               = "demo-lb" 
+internal           = false 
+load_balancer_type = "application" 
+security_groups    = [aws_security_group.demo_sg.id] 
+subnets      
+} 
+      =
+ [aws_subnet.demo_subnet.id] 
+resource "aws_lb_target_group" "demo_tg" { 
+name     = "demo-tg" 
+port     = 80 
+protocol = "HTTP" 
+vpc_id   = aws_vpc.demo_vpc.id 
+} 
+resource "aws_lb_listener" "demo_listener" { 
+load_balancer_arn = aws_lb.demo_lb.arn 
+port              = 80 
+protocol          = "HTTP" 
+default_action { 
+type             = "forward" 
+target_group_arn = aws_lb_target_group.demo_tg.arn 
+} 
+} 
+Terraform Execution Commands 
+
+terraform init 
+terraform plan 
+terraform apply 
+terraform show 
+Verify Resources 
+aws ec2 describe-instances 
+aws ec2 describe-vpcs 
+aws ec2 describe-security-groups 
+aws elbv2 describe-load-balancers 
+Optional Cleanup 
+terraform destroy

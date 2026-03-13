@@ -1,0 +1,14 @@
+AIM: 
+To import an existing repository from another GitHub account into our GitHub account. 
+Procedure: 
+Step 1: Open your web browser and log in to your GitHub account. 
+Step 2: Navigate to GitHub Importer at https://github.com/new/import. 
+Step 3: Enter the URL of the repository you want to import in the “Your old repository’s 
+clone URL” field. 
+Step 4: Enter a name for your new repository in your GitHub account. 
+Step 5: Choose whether the repository will be public or private. 
+Step 6: Click the “Begin import” button to start importing the repository. 
+Step 7: Wait for the import process to complete. A success message will appear once the  
+repository is imported. 
+Step 8: Navigate to your GitHub account to verify that the new repository with all files has 
+been successfully imported.

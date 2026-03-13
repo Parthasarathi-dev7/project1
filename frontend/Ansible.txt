@@ -1,0 +1,25 @@
+AIM: 
+To install and configure Ansible on a Virtual Machine (VM) and to create and manage an 
+Ansible inventory file for organizing and controlling remote hosts for configuration management and 
+automation tasks. 
+PROCEDURE: 
+Step 1: Create and start a Virtual Machine with a Linux operating system such as Ubuntu. 
+Step 2: Log in to the Virtual Machine and update the system packages using the appropriate 
+update command. 
+Step 3: Install Ansible using the system package manager. 
+Step 4: Verify the successful installation of Ansible by checking the installed version. 
+Step 5: Locate the default Ansible inventory file or create a new inventory file. 
+Step 6: Open the inventory file using a text editor with administrative privileges. 
+Step 7: Add the IP addresses or hostnames of the managed nodes under a specific group  
+name in the inventory file. 
+Step 8: Save the file and exit the editor. 
+Step 9: Test the connectivity between the Ansible control node and the managed nodes using 
+the Ansible ping module. 
+PROGRAM: 
+sudo dnf update -y 
+sudo dnf install ansible -y 
+ansible --version 
+sudo nano /etc/ansible/hosts 
+[local] 
+localhost ansible_connection=local 
+ansible all -m ping

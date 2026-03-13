@@ -1,0 +1,66 @@
+AIM: 
+To create and configure a new project in Jenkins that integrates with a GitHub repository in 
+order to automatically pull source code from GitHub and perform continuous integration tasks such as 
+build and testing. 
+PROCEDURE: 
+Step 1: Ensure that Jenkins is installed and running on the Virtual Machine. 
+Step 2: Open a web browser and access the Jenkins dashboard using http://<VM-IP- 
+Address>:8080. 
+Step 3: Log in to the Jenkins dashboard using the administrator credentials. 
+Step 4: Click on New Item in the Jenkins dashboard. 
+Step 5: Enter a project name and select Freestyle Project, then click OK. 
+Step 6: In the project configuration page, scroll to the Source Code Management section 
+and select Git. 
+Step 7: Enter the GitHub repository URL in the Repository URL field. 
+Step 8: If required, add GitHub credentials (username and personal access token) under the 
+credentials section. 
+Step 9: Scroll to the Build Steps section and configure the required build commands (for 
+example, execute shell commands). 
+Step 10: Click Save to store the project configuration. 
+Step 11: Click Build Now to trigger the project and pull the code from the GitHub  
+repository. 
+Step 12: Verify the build status in the Build History section and check the console output for 
+confirmation. 
+
+PROGRAM: 
+
+sudo apt update 
+sudo apt install openjdk-11-jdk -y 
+java -version 
+
+curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io.key | sudo tee \ 
+/usr/share/keyrings/jenkins-keyring.asc > /dev/null 
+
+echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \ 
+https://pkg.jenkins.io/debian-stable binary/ | sudo tee \ 
+/etc/apt/sources.list.d/jenkins.list > /dev/null 
+
+sudo apt update 
+sudo apt install jenkins -y 
+sudo systemctl start jenkins 
+sudo systemctl enable jenkins 
+sudo systemctl status Jenkins 
+
+Open browser inside VM: 
+http://localhost:8080  
+
+PART 1: Install Git (If Not Installed) 
+git --version 
+sudo dnf install git -y 
+
+PART 4: GitHub Repository URL Example 
+
+https://github.com/username/repository.git 
+
+PART 5: Build Step (Execute Shell Code) 
+
+echo "Build Started" 
+ls 
+
+Expected Console Output (Example) 
+Cloning the remote Git repository 
+Build Started 
+README.md 
+src 
+pom.xml 
+index.html
